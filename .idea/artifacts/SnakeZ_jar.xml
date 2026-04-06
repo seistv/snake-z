@@ -1,0 +1,8 @@
+<component name="ArtifactManager">
+  <artifact type="jar" name="SnakeZ:jar">
+    <output-path>$PROJECT_DIR$/out/artifacts/SnakeZ_jar</output-path>
+    <root id="archive" name="SnakeZ.jar">
+      <element id="module-output" name="SnakeZ" />
+    </root>
+  </artifact>
+</component>
