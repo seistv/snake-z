@@ -82,7 +82,14 @@ public class GamePanel extends JPanel implements Runnable {
         }
 
         if (fruit.isFruitEaten()) {
-            fruitEaten++;
+            if (fruit.getFruitColor() == Color.RED) {
+                fruitEaten++;
+            } else if (fruit.getFruitColor() == Color.PINK) {
+                fruitEaten+=3;
+            } else {
+                fruitEaten+=5;
+            }
+
             fruit.respawn();
             snake.setGrow(true);
         }
