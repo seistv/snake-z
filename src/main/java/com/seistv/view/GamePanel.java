@@ -15,11 +15,10 @@ public class GamePanel extends JPanel implements Runnable {
     private final int SCREEN_HEIGHT = 600;
     private final int UNIT_SIZE = 25;
     private final int FPS = 60;
-    private final int GAME_UNIT = (SCREEN_WIDTH * SCREEN_HEIGHT) / UNIT_SIZE;
 
     // Game Settings
-    private final int DEFAULT_BODY_LENGTH = 6;
-    private int snakeSpeed = 15;
+    private final int DEFAULT_BODY_LENGTH = 3;
+    private int snakeSpeed = 10;
     private int fruitEaten = 0;
     public GameState gameState = GameState.MENU;
 
@@ -29,6 +28,7 @@ public class GamePanel extends JPanel implements Runnable {
     KeyHandler keyHandler;
     Thread gameThread;
     boolean running = false;
+    boolean isDifficultyChanged = false;
 
     public GamePanel() {
         createObjects();
@@ -54,6 +54,11 @@ public class GamePanel extends JPanel implements Runnable {
             deltaTime += elapsed / drawInterval;
             moveTimer += elapsed;
             lastTime = now;
+
+            if (isDifficultyChanged) {
+                moveInterval = 1000000000 / snakeSpeed;
+                isDifficultyChanged = false;
+            }
 
             // Handle movement properly
             while (moveTimer >= moveInterval) {
@@ -88,6 +93,14 @@ public class GamePanel extends JPanel implements Runnable {
                 fruitEaten+=3;
             } else {
                 fruitEaten+=5;
+            }
+
+            if (fruitEaten >= 70 && snakeSpeed != 20) {
+                snakeSpeed = 20;
+                isDifficultyChanged = true;
+            } else if (fruitEaten >= 30 && snakeSpeed != 15) {
+                snakeSpeed = 15;
+                isDifficultyChanged = true;
             }
 
             fruit.respawn();
@@ -166,7 +179,9 @@ public class GamePanel extends JPanel implements Runnable {
     public void resetGame() {
         createObjects();
         fruit.respawn();
+        snakeSpeed = 10;
         fruitEaten = 0;
+        isDifficultyChanged = true;
         gameState = GameState.PLAYING;
     }
 
